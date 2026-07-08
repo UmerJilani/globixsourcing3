@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 214 62% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 214 62% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 62% 14%;
+
+    --primary: 214 62% 14%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 161 59% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 216 33% 97%;
+    --muted-foreground: 214 20% 40%;
+
+    --accent: 148 52% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 216 20% 90%;
+    --input: 216 20% 90%;
+    --ring: 214 62% 14%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+  }
+  .section-alt {
+    @apply bg-muted;
+  }
+}
