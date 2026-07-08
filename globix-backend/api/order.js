@@ -1,11 +1,4 @@
-require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
 const nodemailer = require("nodemailer");
-
-const app = express();
-app.use(express.json());
-app.use(cors());
 
 const transporter = nodemailer.createTransport({
   host: "smtp.hostinger.com",
@@ -17,44 +10,27 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-app.post("/api/contact", async (req, res) => {
-  try {
-    const { name, email, phone, website, company, product, quantity, targetPrice, services } = req.body;
+module.exports = async (req, res) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
-    await transporter.sendMail({
-      from: `"Globix Sourcing" <${process.env.SMTP_USER}>`,
-      to: process.env.TO_EMAIL,
-      replyTo: email,
-      subject: `New Quote Request from ${name}`,
-      html: `
-        <p><b>Name:</b> ${name}</p>
-        <p><b>Email:</b> ${email}</p>
-        <p><b>Phone:</b> ${phone}</p>
-        <p><b>Company:</b> ${company}</p>
-        <p><b>Website:</b> ${website}</p>
-        <p><b>Services:</b> ${services}</p>
-        <p><b>Quantity:</b> ${quantity}</p>
-        <p><b>Target Price:</b> ${targetPrice}</p>
-        <p><b>Product:</b> ${product}</p>
-      `,
-    });
-
-    res.json({ success: true, message: "Email sent!" });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Failed to send email." });
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
   }
-});
 
+  if (req.method !== "POST") {
+    return res.status(405).json({ success: false, message: "Method not allowed" });
+  }
 
-
-app.post("/api/order", async (req, res) => {
   try {
     const {
       plan_name, plan_price, name, email, whatsapp, address,
       product_name, product_category, target_price, quantity,
       extra_category, total_price, picture_url,
     } = req.body;
+
+    console.log("📩 [ORDER FORM] New request received from:", name, email);
 
     if (!name || !email || !product_name) {
       return res.status(400).json({ success: false, message: "Required fields missing." });
@@ -82,26 +58,14 @@ app.post("/api/order", async (req, res) => {
       `,
     });
 
-    res.json({ success: true, message: "Your request has been sent successfully. We will contact you soon." });
+    console.log("✅ [ORDER FORM] Email successfully sent to:", process.env.TO_EMAIL);
+
+    return res.status(200).json({
+      success: true,
+      message: "Your request has been sent successfully. We will contact you soon.",
+    });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Failed to send. Please try again." });
+    console.error("❌ [ORDER FORM] Failed to send email:", err);
+    return res.status(500).json({ success: false, message: "Failed to send. Please try again." });
   }
-});
-
-app.listen(5000, () => console.log("Server running on port 5000"));
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+};
