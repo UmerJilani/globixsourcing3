@@ -97,18 +97,18 @@ const Index = () => {
       transition-colors
     "
   >
-    Get Free Sourcing Consultation
+    Request Supplier Quote
   </Button>
 </div>
               </Link>
               <Link to="/contact">
-                <Button 
+                {/* <Button 
   size="lg" 
   variant="outline" 
   className="border-primary-foreground/30 text-black hover:bg-primary-foreground/10 font-heading font-semibold text-base px-8"
 >
   Request Supplier Quote
-</Button>
+</Button> */}
               </Link>
             </div>
           </div>
@@ -302,7 +302,7 @@ const Index = () => {
             <Textarea placeholder="Product Details" value={form.product} onChange={(e) => setForm({ ...form, product: e.target.value })} className="sm:col-span-2 bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/50" rows={4} />
             <div className="sm:col-span-2">
               <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-heading font-semibold text-base">
-                Get Free Sourcing Consultation
+                Request Supplier Quote
               </Button>
             </div>
           </form>
